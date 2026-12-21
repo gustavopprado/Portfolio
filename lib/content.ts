@@ -101,10 +101,10 @@ export const steps = [
 ];
 
 export const about = {
-  text: "Comecei na TI em 2023, como estagiário na FGV Ferragens para Móveis. Em 2024 passei a desenvolver as aplicações internas da empresa e hoje sou responsável pelo ciclo completo: levantamento, protótipo, desenvolvimento, deploy e documentação.",
+  text: "Comecei na TI em 2023, no suporte helpdesk da FGV Ferragens para Móveis. Em 2024 passei a desenvolver as aplicações internas da empresa e hoje sou responsável pelo ciclo completo: levantamento, protótipo, desenvolvimento, deploy e documentação.",
   timeline: [
-    { year: "2023", text: "Estagiário de TI · FGV Ferragens para Móveis" },
-    { year: "2024", text: "Assistente de TI · primeiras aplicações em produção" },
+    { year: "2023", text: "Estágio em suporte helpdesk na FGV Ferragens para Móveis; em dezembro, Assistente de TI" },
+    { year: "2024", text: "Primeiras aplicações em produção" },
     { year: "2026", text: "Desenvolvedor full stack" },
   ],
   education: [
