@@ -1,0 +1,17 @@
+# dependências e build
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# ambiente
+.env*
+.vercel
+
+# sistema
+.DS_Store
+
+# documentos de trabalho do Claude Code (ficam só na máquina local)
+CLAUDE.md
+ALTERACOES.md
