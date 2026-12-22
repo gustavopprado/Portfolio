@@ -27,3 +27,12 @@ export const FileText = ({ size = 22 }: P) => (
 export const Arrow = ({ size = 18 }: P) => (
   <svg {...base(size)} strokeWidth={2.5}><path d="M5 12h14M13 6l6 6-6 6" /></svg>
 );
+export const Globe = ({ size = 18 }: P) => (
+  <svg {...base(size)}><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></svg>
+);
+export const ChevronDown = ({ size = 18 }: P) => (
+  <svg {...base(size)} strokeWidth={2.5}><path d="m6 9 6 6 6-6" /></svg>
+);
+export const Download = ({ size = 18 }: P) => (
+  <svg {...base(size)}><path d="M12 15V3" /><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /></svg>
+);

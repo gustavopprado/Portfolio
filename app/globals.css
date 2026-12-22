@@ -50,16 +50,29 @@ p { margin: 0; }
 .nav { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .nav a { padding: 12px 14px; text-decoration: none; font-weight: 500; }
 .nav a.btn { padding: 12px 20px; }
+.nav a.lang { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid var(--line-2); border-radius: 999px; color: var(--text-2); transition: background .2s, color .2s; }
+.nav a.lang:hover { background: var(--chip); color: var(--text); }
+.lang-short { display: none; }
 
 /* hero */
 .hero-bg { background-image: radial-gradient(ellipse 70% 60% at 80% 20%, rgba(177, 77, 255, .28), transparent 70%), radial-gradient(ellipse 50% 50% at 10% 90%, rgba(255, 79, 163, .18), transparent 70%); }
 .hero { display: flex; flex-wrap: wrap; gap: 56px; align-items: center; padding-top: 24px; padding-bottom: 72px; }
-.hero-text { flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 28px; animation: rise .9s cubic-bezier(.2, .7, .2, 1) both; }
+.hero-text { flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 28px; position: relative; z-index: 2; animation: rise .9s cubic-bezier(.2, .7, .2, 1) both; }
 .status { display: flex; align-items: center; gap: 10px; }
 .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--green); display: inline-block; animation: blink 1.1s ease-in-out infinite alternate; }
 .h1 { font-weight: 800; font-size: clamp(38px, 5vw, 66px); line-height: .98; letter-spacing: -.03em; }
 .hero-intro { font-size: 17px; line-height: 1.6; max-width: 520px; color: var(--text-2); }
 .row { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* currículo: botão com as opções de idioma */
+.resume { position: relative; }
+button.btn { background: none; font-family: inherit; font-size: inherit; line-height: inherit; cursor: pointer; gap: 8px; }
+.resume-chevron { display: inline-flex; transition: transform .2s; }
+.resume-chevron.up { transform: rotate(180deg); }
+.resume-options { position: absolute; z-index: 5; top: calc(100% + 8px); left: 0; min-width: 100%; padding: 8px; background: var(--card-2); border: 1px solid var(--line-2); border-radius: 18px; box-shadow: 0 24px 60px -20px rgba(0, 0, 0, .7); }
+.resume-options:not([hidden]) { display: flex; flex-direction: column; gap: 4px; }
+.resume-options a { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 12px 14px; border-radius: 12px; font-weight: 600; text-decoration: none; }
+.resume-options a:hover, .resume-options a:focus-visible { background: var(--chip); }
 
 /* before/after */
 .ba { flex: 1 1 420px; min-width: 0; position: relative; aspect-ratio: 560 / 440; border-radius: 28px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 30px 80px -30px rgba(255, 79, 163, .45); }
@@ -151,6 +164,11 @@ p { margin: 0; }
 .lrow-go { width: 44px; height: 44px; flex: none; border-radius: 50%; background: var(--grad); display: flex; align-items: center; justify-content: center; color: var(--ink); }
 .lrow-go svg { transform: rotate(-45deg); transition: transform .2s; }
 .lrow:hover .lrow-go svg { transform: translateX(4px) rotate(-45deg); }
+.lrow-resume { flex-wrap: wrap; }
+.lrow-resume:hover { background: none; }
+.lrow-files { display: flex; gap: 8px; }
+.lrow-files a { display: inline-flex; align-items: center; gap: 8px; padding: 11px 16px; border: 1px solid var(--line-2); border-radius: 999px; font-size: 15px; font-weight: 600; text-decoration: none; transition: background .2s; }
+.lrow-files a:hover { background: var(--chip); }
 .footer { color: var(--faint); padding: 28px 32px; text-align: center; font-size: 14px; }
 
 @keyframes orb { from { transform: scale(.85); } to { transform: scale(1.1); } }
@@ -172,6 +190,14 @@ p { margin: 0; }
 }
 @media (max-width: 640px) {
   .wrap { padding-inline: 20px; }
-  .nav a:not(.btn) { display: none; }
+  .nav a:not(.btn):not(.lang) { display: none; }
+  .lang-full { display: none; }
+  .lang-short { display: inline; }
+  .header { flex-wrap: nowrap; gap: 10px; }
+  .brand { gap: 10px; font-size: 17px; white-space: nowrap; }
+  .nav { flex-wrap: nowrap; gap: 6px; }
+  .nav a.lang { padding: 11px 13px; font-weight: 700; }
+  .nav a.lang svg { display: none; }
+  .nav a.btn { padding: 12px 15px; }
   .ba-sheet { font-size: 10px; }
 }

@@ -1,12 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { steps } from "@/lib/content";
+import type { Step, TerminalText } from "@/lib/content";
 
 // O terminal só começa a "digitar" quando aparece na tela, e recomeça a cada 9 s enquanto visível.
-const LINES = steps.length + 2; // comando + etapas + "Aplicação no ar."
-
-export default function Terminal() {
+export default function Terminal({ steps, text }: { steps: Step[]; text: TerminalText }) {
+  const LINES = steps.length + 2; // comando + etapas + mensagem final
   const ref = useRef<HTMLDivElement>(null);
   const [shown, setShown] = useState(0);
 
@@ -36,26 +35,26 @@ export default function Terminal() {
     const onChange = () => { if (reduce.matches) { clear(); setShown(LINES); } };
     reduce.addEventListener("change", onChange);
     return () => { clear(); io.disconnect(); reduce.removeEventListener("change", onChange); };
-  }, []);
+  }, [LINES]);
 
   const on = (i: number) => `term-line${shown >= i ? " on" : ""}`;
 
   return (
-    <div className="terminal" ref={ref} aria-label="Animação de terminal com as quatro etapas do trabalho" role="img">
+    <div className="terminal" ref={ref} aria-label={text.label} role="img">
       <div className="term-bar">
         <i /><i /><i />
-        <span style={{ marginLeft: 12, fontSize: 13, color: "var(--faint)" }}>~/novo-projeto</span>
+        <span style={{ marginLeft: 12, fontSize: 13, color: "var(--faint)" }}>{text.path}</span>
       </div>
       <div className="term-body">
         <div className={on(1)} style={{ color: "var(--text-2)" }}>
-          <span style={{ color: "var(--pink-soft)" }}>$</span> transformar planilha.xlsx
+          <span style={{ color: "var(--pink-soft)" }}>$</span> {text.command}
         </div>
         {steps.map((s, i) => (
           <div key={s.n} className={on(i + 2)}>
             → {s.n} {s.log} <span style={{ color: "var(--green)" }}>✓</span>
           </div>
         ))}
-        <div className={`${on(LINES)} term-done`}>Aplicação no ar.</div>
+        <div className={`${on(LINES)} term-done`}>{text.done}</div>
         <div><span style={{ color: "var(--pink-soft)" }}>$</span> <span className="caret" /></div>
       </div>
     </div>
