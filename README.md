@@ -8,7 +8,8 @@ Landing page pessoal de Gustavo do Prado, desenvolvedor full stack em Curitiba, 
 - CSS puro em `app/globals.css` (sem framework de estilo)
 - Fontes self-hosted via Fontsource: Bricolage Grotesque, Inter e JetBrains Mono
 - Ícones do [Lucide](https://lucide.dev) (licença ISC), embutidos como SVG
-- Página 100% estática, pronta para a Vercel
+- Português em `/` e inglês em `/en`
+- Páginas 100% estáticas, prontas para a Vercel
 
 ## Rodando localmente
 
@@ -22,23 +23,31 @@ npm run build    # build de produção
 
 ```
 app/
-  layout.tsx      metadados, fontes e CSS global
-  page.tsx        todas as seções da página
+  layout.tsx      fontes e CSS global
+  page.tsx        página em português (/)
+  en/page.tsx     página em inglês (/en)
   globals.css     tokens de cor, layout e animações
 components/
+  HomePage.tsx    todas as seções da página, usada pelos dois idiomas
+  ResumeMenu.tsx  botão do currículo com as opções de idioma
+  HtmlLang.tsx    atualiza o idioma do <html> na troca
   Terminal.tsx    terminal animado (começa quando aparece na tela)
   Icons.tsx       ícones SVG do Lucide
 lib/
-  content.ts      TODO o texto do site — edite aqui
+  content.ts      textos em português e dados comuns
+  content.en.ts   textos em inglês
+  metadata.ts     título, descrição e links entre idiomas
 public/
-  curriculo-gustavo-do-prado.pdf
+  curriculo-gustavo-do-prado.pdf   currículo em português
+  resume-gustavo-do-prado.pdf      currículo em inglês
 ```
 
 ## Como editar
 
-- **Textos, projetos, números e links:** `lib/content.ts`.
+- **Textos, projetos e números:** `lib/content.ts` e, em inglês, `lib/content.en.ts`. Mude nos dois.
+- **Links e contatos:** `site`, no topo de `lib/content.ts`.
 - **Cores:** variáveis no topo de `app/globals.css` (`--grad` é o degradê principal).
-- **Currículo:** substitua `public/curriculo-gustavo-do-prado.pdf` mantendo o nome.
+- **Currículo:** substitua os PDFs em `public/` mantendo os nomes.
 
 ## Acessibilidade
 
